@@ -1,0 +1,30 @@
+name: Importar ViMusic v0.1.0
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Clonar Jigen-Ohtsusuki ViMusic v0.1.0
+        run: |
+          git clone --depth 1 --branch v0.1.0 https://github.com temp_repo
+          rm -rf temp_repo/.git temp_repo/.github temp_repo/LICENSE temp_repo/README.md
+          cp -rf temp_repo/* .
+          cp -rf temp_repo/.[!.]* . 2>/dev/null || true
+          rm -rf temp_repo
+
+      - name: Salvar no Vermellioun-Chaos
+        run: |
+          git config user.name "LaBoiTheBomium"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Base: Jigen-Ohtsusuki ViMusic v0.1.0"
+          git push
